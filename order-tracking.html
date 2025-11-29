@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/order-tracking.css">
+</head>
+<body>
+    <div class="d-flex">
+     <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">Warezo</div>
+            
+            <nav class="nav flex-column">
+                <a class="nav-link" href="Store_Dashboard.html">
+                    <i class="bi bi-house-door"></i>
+                    <span class="ms-2">Store Dashboard</span>
+                </a>
+                <a class="nav-link" href="product_catalog.html">
+                    <i class="bi bi-box-seam"></i>
+                    <span class="ms-2">Product Catalog</span>
+                </a>
+                <a class="nav-link" href="orders.html">
+                    <i class="bi bi-bag"></i>
+                    <span class="ms-2">Orders</span>
+                    <span class="badge bg-danger rounded-pill">6</span>
+                </a>
+                <a class="nav-link active" href="order-tracking.html">
+                    <i class="bi bi-geo-alt"></i>
+                    <span class="ms-2">Order Tracking</span>
+                </a>
+                <a class="nav-link" href="profile-settings.html">
+                    <i class="bi bi-gear"></i>
+                    <span class="ms-2">Profile Settings</span>
+                </a>
+            </nav>
+            
+            <button class="btn btn-danger logout-btn w-100 mt-auto" onclick="handleLogout()">
+                <i class="bi bi-box-arrow-left me-2"></i>
+                Logout
+            </button>
+
+            <div class="branding d-flex align-items-center gap-1">
+                Made with <span style="color: #8b5cf6;">◆</span> Visily
+            </div>
+        </div>
+        <!-- Main Content -->
+        <div class="main-content flex-grow-1">
+            <!-- Header -->
+            <div class="header-section d-flex justify-content-between align-items-center">
+                <input type="text" class="form-control w-25" placeholder="Search products, warehouses...">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="cursor-pointer">
+                        <i class="bi bi-bell"></i> Notifications
+                    </div>
+                    <div class="profile-pic"></div>
+                </div>
+            </div>
+
+            <h1 class="mb-4">Order Tracking</h1>
+
+            <!-- Order Card -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <!-- Order Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="order-number">Order <span>#20240715-001</span></div>
+                        <button class="btn btn-outline-secondary">View Details</button>
+                    </div>
+
+                    <!-- Order Info -->
+                    <div class="row mb-5">
+                        <div class="col-md-3">
+                            <div class="info-label">Status</div>
+                            <div class="info-value">
+                                <span class="status-badge">Out for Delivery</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="info-label">Customer</div>
+                            <div class="info-value">Retailer Solutions LLC</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="info-label">Order Date</div>
+                            <div class="info-value">July 15, 2024</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="info-label">Total Amount</div>
+                            <div class="info-value">$1,250.00</div>
+                        </div>
+                    </div>
+
+                    <!-- Content Grid -->
+                    <div class="row">
+                        <!-- Order Progress -->
+                        <div class="col-lg-7">
+                            <h2 class="section-title">Order Progress</h2>
+                            <div class="timeline">
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">✓</div>
+                                    <div class="timeline-content">
+                                        <h4>Order Confirmed</h4>
+                                        <p>Your order has been successfully placed and confirmed.</p>
+                                        <p class="time">July 15, 2024, 10:00 AM</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">📦</div>
+                                    <div class="timeline-content">
+                                        <h4>Processing at Warehouse</h4>
+                                        <p>Warehouse is preparing your order for shipment.</p>
+                                        <p class="time">July 16, 2024, 02:30 PM</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">📤</div>
+                                    <div class="timeline-content">
+                                        <h4>Dispatched</h4>
+                                        <p>Your order has been dispatched from the warehouse.</p>
+                                        <p class="time">July 17, 2024, 09:00 AM</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item completed">
+                                    <div class="timeline-icon">🚚</div>
+                                    <div class="timeline-content">
+                                        <h4>In Transit</h4>
+                                        <p>Your order is en route to the local distribution hub.</p>
+                                        <p class="time">July 18, 2024, 07:45 PM</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item active">
+                                    <div class="timeline-icon">🚛</div>
+                                    <div class="timeline-content">
+                                        <h4>Out for Delivery</h4>
+                                        <p>Your order is with a local courier and is out for delivery today.</p>
+                                        <p class="time">July 20, 2024, 08:30 AM</p>
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">📍</div>
+                                    <div class="timeline-content">
+                                        <h4>Delivered</h4>
+                                        <p>Your order has been successfully delivered.</p>
+                                        <p class="time">Pending</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Information -->
+                        <div class="col-lg-5">
+                            <h2 class="section-title">Delivery Information</h2>
+                            
+                            <div class="delivery-box">
+                                <div class="delivery-row">
+                                    <label>Tracking Number</label>
+                                    <span>WZ456789123DEL</span>
+                                </div>
+                                <div class="delivery-row">
+                                    <label>Carrier</label>
+                                    <span>Warezo Logistics</span>
+                                </div>
+                            </div>
+
+                            <div class="delivery-box">
+                                <div class="delivery-row">
+                                    <label>Estimated Delivery</label>
+                                    <span>July 20, 2024, by 5:00 PM</span>
+                                </div>
+                            </div>
+
+                            <div class="help-section">
+                                <h3>Need Help?</h3>
+                                <p>Contact our support team for any inquiries regarding your order.</p>
+                                <div class="contact-item">
+                                    <i class="bi bi-telephone"></i> +1 (800) 123-4567
+                                </div>
+                                <div class="contact-item">
+                                    <i class="bi bi-envelope"></i> support@warezo.com
+                                </div>
+                                <button class="btn btn-primary support-btn w-100 mt-3">Contact Support</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/order-tracking.js"></script>
+</body>
+</html>

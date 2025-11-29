@@ -1,0 +1,118 @@
+/* profile.css - Updated for Store Dashboard Layout */
+
+:root {
+  --primary: #2563eb;
+  --muted: #6b7280;
+  --bg: #f7fbff;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: #0f172a;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  border: none;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Avatar */
+.avatar-large img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* Forms */
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline-danger {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .avatar-large img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .sidebar {
+    width: 220px; /* Adjust for smaller screens */
+  }
+
+  /* Make sure content is not squished when sidebar is hidden */
+  .content {
+    padding: 16px;
+  }
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px; /* Set sidebar width same as the dashboard */
+  min-height: 100vh;
+  border-right: 1px solid rgba(0, 0, 0, 0.1); /* Add slight border for separation */
+}
+
+/* Content */
+.content {
+  flex-grow: 1;
+  padding: 24px;
+  margin-left: 260px; /* Push content to the right when sidebar is visible */
+}
+
+/* Sidebar active item */
+.sidebar .nav-link.active {
+  background-color: #eef2ff;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Sidebar item links */
+.sidebar .nav-link {
+  color: #334155;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin: 4px 6px;
+}
+
+/* Ensure top margin is maintained for better alignment */
+.main-area {
+  margin-top: 20px;
+}
+
